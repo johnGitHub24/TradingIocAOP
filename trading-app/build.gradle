@@ -48,6 +48,14 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// EOS mechanism 5 - multi-module: manual lives in root docs/manual, copied into trading-app static/manual
+tasks.named('processResources') {
+    from(rootProject.file('docs/manual')) {
+        include '*.html', '*.md', 'shots/*.png'
+        exclude 'shots/_fail-*.png'
+        into 'static/manual'
+    }
+}
 tasks.named('bootRun') {
     jvmArgs = [
             '-Dfile.encoding=UTF-8',

@@ -4,7 +4,7 @@ const API = '/api/v1';
 
 createApp({
     setup() {
-        let seq = 1;
+        let seq = Date.now() % 1000000; // manual reruns: avoid duplicate clientOrderId
         const order = reactive({ symbol: 'AAPL', side: 'BUY', quantity: 10, price: 190.5 });
         const quoteSymbol = ref('AAPL');
         const quote = ref(null);

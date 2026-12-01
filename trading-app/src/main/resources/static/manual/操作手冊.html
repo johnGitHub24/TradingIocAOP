@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradingIocAOP 操作手冊</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#26384a;--fg:#e6edf3;--muted:#8b9cb3;--acc:#4da3ff;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}a{color:var(--acc)}code{background:#0b1218;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.88em}
+header.cover{border-bottom:1px solid var(--line);margin-bottom:16px}header.cover h1{margin:.2em 0 0}.muted{color:var(--muted)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 20px;margin:16px 0}nav.toc ol ol{font-size:.92em}
+table.acc{border-collapse:collapse;width:100%;margin:8px 0 20px}table.acc td,table.acc th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+#overview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.ov-chapter{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}.ov-ch-title{font-weight:700;margin-bottom:8px}
+.ov-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-arrow,.ov-down{color:var(--acc);font-weight:700;font-size:20px}.ov-down{text-align:center;line-height:1.6}
+.ov-node{display:flex;flex-direction:column;width:170px;background:#0b1218;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--fg);font-size:13px}
+.ov-node:hover{border-color:var(--acc)}.ov-node img{width:100%;height:96px;object-fit:cover;object-position:top}.ov-node span{padding:4px 8px}
+.ov-state{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.oc-grid{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.oc-start{background:#1e3a8a;border-radius:8px;padding:8px 14px;font-weight:700;text-align:center}
+.oc-ends{display:flex;gap:10px;flex-wrap:wrap}.oc{display:flex;flex-direction:column;min-width:190px;padding:8px 14px;border-radius:10px;text-decoration:none;color:#fff;font-size:13px}
+.oc b{font-size:15px}.oc-ok{background:#2f855a}.oc-warn{background:#b45309}
+.chapter>h2{border-left:5px solid var(--acc);padding-left:10px;margin-top:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+.step h3{margin:0 0 4px}.step .no{display:inline-block;background:var(--acc);color:#04111f;border-radius:6px;padding:0 8px;margin-right:8px;font-size:.9em}
+.purpose{color:#c9d6e3}.shot img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+h4{margin:12px 0 4px;color:var(--acc)}ol.callouts{list-style:none;padding-left:0}ol.callouts li{margin:6px 0;display:flex;gap:8px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;text-align:center;line-height:24px}
+.case{display:inline-block;background:#0b1218;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;margin:2px 0}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+</style></head><body><div class="wrap">
+<header class="cover"><h1>TradingIocAOP 操作手冊</h1><p class="muted">Spring 六大切面觀測台：日誌／耗時／例外／重試／快取／稽核（自動截圖）</p>
+<p class="muted">產生時間 2026/11/27 18:02:10 · 環境 <code>http://localhost:8080</code> · 截圖由 <code>docs/run-manual.ps1</code> 自動操作瀏覽器取得 · <a href="/">回 Dashboard</a></p></header>
+<h2>前置條件</h2><table class="acc"><tr><th>項目</th><th>值</th><th>說明</th></tr><tr><td>網址</td><td><code>http://localhost:8080/</code></td><td>Gradle <code>:trading-app:bootRun</code>（勿對 *Application 綠箭頭）</td></tr><tr><td>網路</td><td><code>CDN</code></td><td>前台載入 Bootstrap／Vue（jsdelivr／unpkg）</td></tr><tr><td>驗證</td><td><code>check.ps1</code></td><td><code>checkAll</code> 單元＋整合不進本手冊</td></tr></table>
+<section id="overview"><h2>導覽圖</h2><p class="muted">依畫面使用順序排列；點任一縮圖跳到該步驟說明。</p><div class="ov-chapter"><div class="ov-ch-title">1. 開始：切面觀測台</div><div class="ov-steps"><a class="ov-node" href="#step-overview"><img src="shots/01-overview.png" alt=""><span><b>1.1</b> 首頁全貌：左側操作、右側六大切面報表</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">2. 觸發切面：下單、風控拒絕、報價快取</div><div class="ov-steps"><a class="ov-node" href="#step-order"><img src="shots/02-order.png" alt=""><span><b>2.1</b> 送出下單：日誌、耗時、稽核切面</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-risk"><img src="shots/03-risk.png" alt=""><span><b>2.2</b> 觸發風控拒絕：例外切面</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-quote"><img src="shots/04-quote.png" alt=""><span><b>2.3</b> 連查兩次報價：快取切面 cacheHits 增加</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">3. 延伸：名詞小辭典</div><div class="ov-steps"><a class="ov-node" href="#step-glossary"><img src="shots/05-glossary.png" alt=""><span><b>3.1</b> 名詞小辭典：IoC／AOP／切面白話對照</span></a></div></div><div class="ov-state"><div class="ov-ch-title">本次實測結局（點卡片跳步驟）</div>
+    <div class="oc-grid"><span class="oc-start">POST /api/v1/orders
+→ AOP 切面</span><span class="ov-arrow">→</span><div class="oc-ends"><a class="oc oc-ok" href="#step-order"><b>下單成功（日誌＋耗時＋稽核）</b><span>ORD-c289a490-829</span></a><a class="oc oc-warn" href="#step-risk"><b>風控拒絕（例外切面）</b><span>R002</span></a><a class="oc oc-ok" href="#step-quote"><b>報價快取命中</b><span>cacheHits=2</span></a></div></div></div></section>
+<nav class="toc"><h2>目錄</h2><ol><li><a href="#ch-start">1. 開始：切面觀測台</a><ol><li><a href="#step-overview">1.1 首頁全貌：左側操作、右側六大切面報表</a></li></ol></li><li><a href="#ch-aop">2. 觸發切面：下單、風控拒絕、報價快取</a><ol><li><a href="#step-order">2.1 送出下單：日誌、耗時、稽核切面</a></li><li><a href="#step-risk">2.2 觸發風控拒絕：例外切面</a></li><li><a href="#step-quote">2.3 連查兩次報價：快取切面 cacheHits 增加</a></li></ol></li><li><a href="#ch-learn">3. 延伸：名詞小辭典</a><ol><li><a href="#step-glossary">3.1 名詞小辭典：IoC／AOP／切面白話對照</a></li></ol></li></ol></nav>
+<section class="chapter" id="ch-start"><h2>1. 開始：切面觀測台</h2>
+    <article class="step" id="step-overview">
+  <h3><span class="no">1.1</span>首頁全貌：左側操作、右側六大切面報表</h3>
+  <p class="purpose">左邊動手觸發業務，右邊看六大切面各自記錄了什麼。</p>
+  <a class="shot" href="shots/01-overview.png" target="_blank"><img src="shots/01-overview.png" alt="首頁全貌：左側操作、右側六大切面報表" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典</li><li><span class="num">2</span>操作手冊：開啟本截圖教學</li><li><span class="num">3</span>送出下單</li><li><span class="num">4</span>報價（示範快取切面）</li><li><span class="num">5</span>切面指標：快取命中／稽核／例外數</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>開啟 http://localhost:8080/</li><li>確認切面報表可見</li></ol><h4>預期結果</h4><p>首頁載入；報表可能尚無資料。</p>
+      <h4>API／驗收案例</h4><p><code>GET /api/v1/aspects/report</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<section class="chapter" id="ch-aop"><h2>2. 觸發切面：下單、風控拒絕、報價快取</h2>
+    <article class="step" id="step-order">
+  <h3><span class="no">2.1</span>送出下單：日誌、耗時、稽核切面</h3>
+  <p class="purpose">同一次下單會同時被 Logging、Performance、Audit 等切面攔截。</p>
+  <a class="shot" href="shots/02-order.png" target="_blank"><img src="shots/02-order.png" alt="送出下單：日誌、耗時、稽核切面" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>送出下單（AAPL BUY 10）</li><li><span class="num">2</span>下單成功訊息</li><li><span class="num">3</span>① Logging 日誌：方法進出紀錄</li><li><span class="num">4</span>訂單列表</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>保持預設 AAPL／BUY／10</li><li>按「送出下單」</li><li>看日誌框與訂單列表</li></ol><h4>預期結果</h4><p>HTTP 201；訂單 ORD-c289a490-829。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/orders → 201；GET /api/v1/aspects/report</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-risk">
+  <h3><span class="no">2.2</span>觸發風控拒絕：例外切面</h3>
+  <p class="purpose">數量過大被風控擋下，例外切面記錄 Exception 並轉成統一錯誤回應。</p>
+  <a class="shot" href="shots/03-risk.png" target="_blank"><img src="shots/03-risk.png" alt="觸發風控拒絕：例外切面" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>觸發風控拒絕（qty=5000）</li><li><span class="num">2</span>拒絕訊息：ruleCode=R002</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>按「觸發風控拒絕（qty=5000）」</li><li>看黃色拒絕訊息與下方 Exception 區</li></ol><h4>預期結果</h4><p>HTTP 422；errorCode=RISK_REJECTED。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/orders → 4xx（風控拒絕）</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-quote">
+  <h3><span class="no">2.3</span>連查兩次報價：快取切面 cacheHits 增加</h3>
+  <p class="purpose">同一 symbol 第二次查詢直接走快取，Cache Hits 指標增加。</p>
+  <a class="shot" href="shots/04-quote.png" target="_blank"><img src="shots/04-quote.png" alt="連查兩次報價：快取切面 cacheHits 增加" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>查詢報價（連按兩次）</li><li><span class="num">2</span>報價結果 bid／ask</li><li><span class="num">3</span>Cache Hits＝2（第二次命中快取）</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>報價區按「查詢」兩次</li><li>看 Cache Hits 數字</li></ol><h4>預期結果</h4><p>Cache Hits＝2。</p>
+      <h4>API／驗收案例</h4><p><code>GET /api/v1/pricing/{symbol}</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<section class="chapter" id="ch-learn"><h2>3. 延伸：名詞小辭典</h2>
+    <article class="step" id="step-glossary">
+  <h3><span class="no">3.1</span>名詞小辭典：IoC／AOP／切面白話對照</h3>
+  <p class="purpose">看不懂 AOP 名詞時，回首頁右上角「名詞小辭典」。</p>
+  <a class="shot" href="shots/05-glossary.png" target="_blank"><img src="shots/05-glossary.png" alt="名詞小辭典：IoC／AOP／切面白話對照" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典（/docs/glossary.html）</li><li><span class="num">2</span>本倉名詞白話表</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>首頁點「名詞小辭典」</li><li>對照表格白話說明</li></ol><h4>預期結果</h4><p>顯示名詞表。</p>
+      <h4>API／驗收案例</h4><p><code>GET /docs/glossary.html（靜態）</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<footer><p>重新產生：先 Gradle <code>bootRun</code>（:8080），再執行 <code>.\docs\run-manual.ps1</code>；之後重新 <code>bootRun</code>（或 <code>processResources</code>）前台「操作手冊」就是新版。劇本在 <code>docs/manual/flows.mjs</code>；畫面元素改名時產生會失敗並留下 <code>shots/_fail-*.png</code>。</p>
+<p>ID、金額等數字是本次執行時抓到的值，每次重跑會不同。</p></footer>
+</div></body></html>

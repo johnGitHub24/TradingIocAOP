@@ -19,6 +19,8 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0"><i class="bi bi-diagram-3"></i> TradingIocAOP — AOP 六大切面觀測台</h3>
         <div>
+            <a class="btn btn-sm btn-outline-info" href="/docs/glossary.html" target="_blank" rel="noopener" data-testid="nav-glossary"><i class="bi bi-journal-text"></i> 名詞小辭典</a>
+            <a class="btn btn-sm btn-warning" href="/manual/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8A.html" target="_blank" rel="noopener" data-testid="nav-manual"><i class="bi bi-camera"></i> 操作手冊</a>
             <a class="btn btn-sm btn-outline-secondary" href="/swagger-ui.html" target="_blank"><i class="bi bi-file-earmark-code"></i> Swagger</a>
             <a class="btn btn-sm btn-outline-secondary" href="/h2-console" target="_blank"><i class="bi bi-database"></i> H2</a>
         </div>
@@ -32,7 +34,7 @@
                 <div class="card-body">
                     <div class="mb-2">
                         <label class="form-label">Symbol</label>
-                        <input v-model="order.symbol" class="form-control form-control-sm">
+                        <input v-model="order.symbol" class="form-control form-control-sm" data-testid="in-symbol">
                     </div>
                     <div class="row g-2">
                         <div class="col-6">
@@ -51,27 +53,27 @@
                         <label class="form-label">Price</label>
                         <input v-model.number="order.price" type="number" step="0.01" class="form-control form-control-sm">
                     </div>
-                    <button class="btn btn-primary btn-sm w-100" @click="placeOrder">
+                    <button class="btn btn-primary btn-sm w-100" @click="placeOrder" data-testid="btn-place-order">
                         <i class="bi bi-send"></i> 送出下單
                     </button>
-                    <button class="btn btn-outline-danger btn-sm w-100 mt-2" @click="triggerRisk">
+                    <button class="btn btn-outline-danger btn-sm w-100 mt-2" @click="triggerRisk" data-testid="btn-risk-reject">
                         <i class="bi bi-shield-exclamation"></i> 觸發風控拒絕（qty=5000）
                     </button>
-                    <div v-if="lastMessage" class="alert mt-2 py-2 mb-0" :class="lastOk ? 'alert-success' : 'alert-warning'">
+                    <div v-if="lastMessage" class="alert mt-2 py-2 mb-0" :class="lastOk ? 'alert-success' : 'alert-warning'" data-testid="order-message">
                         {{ lastMessage }}
                     </div>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-testid="card-quote">
                 <div class="card-header bg-info text-white"><i class="bi bi-tags"></i> 報價（示範快取切面）</div>
                 <div class="card-body">
                     <div class="input-group input-group-sm mb-2">
-                        <input v-model="quoteSymbol" class="form-control">
-                        <button class="btn btn-info text-white" @click="getQuote">查詢</button>
+                        <input v-model="quoteSymbol" class="form-control" data-testid="in-quote-symbol">
+                        <button class="btn btn-info text-white" @click="getQuote" data-testid="btn-quote">查詢</button>
                     </div>
                     <small class="text-muted">連查兩次同一 symbol，觀察下方 cacheHits 增加。</small>
-                    <div v-if="quote" class="mt-2 small">
+                    <div v-if="quote" class="mt-2 small" data-testid="quote-result">
                         <strong>{{ quote.symbol }}</strong> bid={{ quote.bid }} / ask={{ quote.ask }}
                     </div>
                 </div>
@@ -82,14 +84,14 @@
         <div class="col-lg-8">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <h5 class="mb-0"><i class="bi bi-activity"></i> 切面觀測報表</h5>
-                <button class="btn btn-sm btn-outline-primary" @click="loadReport"><i class="bi bi-arrow-clockwise"></i> 重新整理</button>
+                <button class="btn btn-sm btn-outline-primary" @click="loadReport" data-testid="btn-refresh-report"><i class="bi bi-arrow-clockwise"></i> 重新整理</button>
             </div>
 
-            <div class="row g-2 mb-3">
+            <div class="row g-2 mb-3" data-testid="report-metrics">
                 <div class="col-md-3 col-6">
                     <div class="card aspect-card text-center py-2">
                         <div class="aspect-title">Cache Hits</div>
-                        <div class="metric text-success">{{ report.cacheHits }}</div>
+                        <div class="metric text-success" data-testid="metric-cache-hits">{{ report.cacheHits }}</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
@@ -117,7 +119,7 @@
                     <div class="card h-100">
                         <div class="card-header py-1"><small><i class="bi bi-journal-text"></i> ① Logging 日誌</small></div>
                         <div class="card-body p-2">
-                            <div class="log-box">
+                            <div class="log-box" data-testid="log-box">
                                 <div v-for="(l, i) in report.logs" :key="i">{{ l }}</div>
                                 <div v-if="!report.logs.length" class="text-muted">（尚無資料）</div>
                             </div>
@@ -163,7 +165,7 @@
                 </div>
             </div>
 
-            <div class="card mt-3">
+            <div class="card mt-3" data-testid="card-orders">
                 <div class="card-header py-1"><small><i class="bi bi-list-ul"></i> 訂單列表</small></div>
                 <div class="card-body p-2">
                     <table class="table table-sm table-striped mb-0">
