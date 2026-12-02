@@ -10,6 +10,7 @@ EOS 入口：[TradingIocAOP-SPEC.md](TradingIocAOP-SPEC.md)
 - Backend port: 8080（`trading-app`）
 - Framework: Spring Boot 3.2.2 · Java 21 · 多模組 Gradle（common／mini-ioc／trading-app）
 - DB: H2（僅 trading-app）
+- **機密＝`.env`：** `env.example`（進 git）＋`scripts/init-env.ps1`；`bootRun` 依賴 `initEnv`；目前無 A 級機密（H2 預設 sa／空密碼，可由 `DB_PASSWORD` 覆寫）（EOS `security.md` §機密與 `.env` SOP）
 - 驗證入口：`.\scripts\check.ps1` → `gradlew checkAll`（unit + integration）
 - 本機 Demo：IntelliJ／Gradle **`:trading-app:bootRun`**（**勿**對 `*Application` 綠箭頭）
 

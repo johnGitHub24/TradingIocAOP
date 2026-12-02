@@ -50,10 +50,12 @@ tasks.withType(JavaCompile).configureEach {
 
 // EOS mechanism 5 - multi-module: manual lives in root docs/manual, copied into trading-app static/manual
 tasks.named('processResources') {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from(rootProject.file('docs/manual')) {
         include '*.html', '*.md', 'shots/*.png'
         exclude 'shots/_fail-*.png'
         into 'static/manual'
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 }
 tasks.named('bootRun') {

@@ -60,7 +60,7 @@ public class StartupInfoLogger implements ApplicationListener<ApplicationReadyEv
             String jdbc = env.getProperty("spring.datasource.url", "jdbc:h2:mem:tradingdb");
             String user = env.getProperty("spring.datasource.username", "sa");
             String pass = env.getProperty("spring.datasource.password", "");
-            String passHint = (pass == null || pass.isBlank()) ? "(空白)" : pass;
+            String passHint = (pass == null || pass.isBlank()) ? "(空白)" : "(見 .env)";
             out.printf("║   H2 JDBC URL  %s  帳號 %s  密碼 %s%n", jdbc, user, passHint);
         }
 
@@ -89,7 +89,7 @@ public class StartupInfoLogger implements ApplicationListener<ApplicationReadyEv
             if (auth) {
                 out.printf("║   預設帳號     %s / %s%n",
                         env.getProperty("startup.info.default-user", "admin"),
-                        env.getProperty("startup.info.default-pass", "admin123"));
+                        env.getProperty("startup.info.default-pass", "(見 .env)"));
             }
         }
 

@@ -1,10 +1,14 @@
 spring:
+  # 機密＝.env（EOS security.md §機密與 .env SOP）：多模組雙層載入；optional＝無檔不報錯；OS 環境變數優先於 .env
+  config:
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
   application:
     name: trading-ioc-aop
   datasource:
     url: jdbc:h2:mem:tradingdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
     username: sa
-    password: password
+    # H2 記憶體庫預設空密碼（非機密）；換庫或設密碼可由 .env／環境變數 DB_PASSWORD 覆寫
+    password: ${DB_PASSWORD:}
     driver-class-name: org.h2.Driver
   jpa:
     hibernate:

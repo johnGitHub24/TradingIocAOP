@@ -44,3 +44,30 @@ tasks.register('checkAll') {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// ─────────────────────────────────────────────────────────────
+// 機密＝.env（EOS knowledge/security.md §機密與 .env SOP）
+// 【職責】任何服務 bootRun 前確保根目錄 .env 存在（無則由 env.example 產生隨機機密；已有只補缺 key）；
+//         所有模組 test 以 D 級假值注入環境變數，check 不需要 .env。
+// 【技巧】用 Exec 任務型別而非 project.exec{}（Gradle 8.11+ 已 deprecate）；非 Windows 略過（由 Spring 缺值錯誤訊息指引）。
+// 【概念】OS 環境變數優先於 .env，因此測試注入值不受開發者本機 .env 影響。
+// ─────────────────────────────────────────────────────────────
+tasks.register('initEnv', Exec) {
+    group = 'application'
+    description = 'Create .env from env.example if missing (random secrets; never overwrites)'
+    def script = rootProject.file('scripts/init-env.ps1')
+    onlyIf { script.exists() && org.gradle.internal.os.OperatingSystem.current().isWindows() }
+    workingDir = rootProject.projectDir
+    commandLine 'powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script.absolutePath
+}
+
+// D 級測試假值（本專案目前僅使用 H2 記憶體庫，明確注入空密碼避免受本機 .env 影響）
+def testEnv = [
+        DB_PASSWORD : '',
+]
+subprojects {
+    plugins.withId('org.springframework.boot') {
+        tasks.named('bootRun') { dependsOn rootProject.tasks.named('initEnv') }
+    }
+    tasks.withType(Test).configureEach { environment testEnv }
+}
